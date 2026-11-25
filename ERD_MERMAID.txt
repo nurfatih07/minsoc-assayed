@@ -1,0 +1,96 @@
+erDiagram
+    user ||--o{ session : "memiliki"
+    user ||--o{ account : "terhubung ke"
+    user ||--o{ booking : "membuat"
+    pitch ||--o{ time_slot : "memiliki"
+    time_slot ||--|| booking : "dipesan pada"
+    booking ||--|| payment : "memiliki"
+    user ||--o{ payment : "diverifikasi oleh"
+    booking ||--o{ transaction : "menghasilkan"
+
+    user {
+        uuid id PK
+        text name
+        text email UK
+        enum role
+        text phone
+        boolean email_verified
+        timestamp created_at
+    }
+
+    session {
+        uuid id PK
+        uuid user_id FK
+        text token UK
+        timestamp expires_at
+    }
+
+    account {
+        uuid id PK
+        uuid user_id FK
+        text provider_id
+        text password
+    }
+
+    pitch {
+        uuid id PK
+        text name
+        text type
+        integer price_per_hour
+        boolean is_active
+    }
+
+    time_slot {
+        uuid id PK
+        uuid pitch_id FK
+        date date
+        time start_time
+        time end_time
+        enum status
+    }
+
+    booking {
+        uuid id PK
+        text booking_code UK
+        uuid user_id FK
+        uuid time_slot_id FK
+        text customer_name
+        text customer_phone
+        enum payment_schema
+        integer total_amount
+        integer amount_due
+        integer dp_amount
+        enum status
+        enum source
+        timestamp created_at
+    }
+
+    payment {
+        uuid id PK
+        uuid booking_id FK
+        enum method
+        text proof_image_url
+        enum status
+        text rejection_reason
+        uuid verified_by FK
+        timestamp verified_at
+    }
+
+    transaction {
+        uuid id PK
+        text transaction_code UK
+        uuid booking_id FK
+        enum type
+        integer amount
+        text description
+        text category
+        enum status
+    }
+
+    facility_settings {
+        uuid id PK
+        text facility_name
+        integer base_price_per_hour
+        integer dp_percentage
+        boolean allow_cancellation
+    }

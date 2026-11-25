@@ -1,0 +1,134 @@
+=== 1. DIAGRAM STRUKTUR FRONTEND (REACT JS) ===
+Salin kode di bawah ini ke https://mermaid.live
+
+graph TD
+    subgraph SRC["apps/web/src (Frontend Root)"]
+        MAIN["main.tsx & App.tsx\n(Entry Point & Router DOM)"]
+        
+        subgraph PAGES["pages/ (Halaman Antarmuka)"]
+            P1["Home.tsx (Beranda)"]
+            P2["Booking.tsx (Pilih Slot Waktu)"]
+            P3["Checkout.tsx (Form & Skema DP)"]
+            P4["Payment.tsx (Unggah Bukti)"]
+            P5["Success.tsx (E-Ticket)"]
+            P6["admin/ (Dashboard, Finance, Schedule)"]
+        end
+
+        subgraph COMP["components/ (Komponen Modular)"]
+            C1["Navbar.tsx & Footer.tsx"]
+            C2["Hero.tsx & Facilities.tsx"]
+            C3["admin/AdminLayout & Sidebar"]
+        end
+
+        subgraph HOOKS["hooks/ (Integrasi Data API)"]
+            H1["use-bookings.ts"]
+            H2["use-pitches.ts"]
+            H3["use-payments.ts"]
+            H4["admin/ (use-finance, use-schedule)"]
+        end
+
+        subgraph LIB["lib/ (Konfigurasi Client)"]
+            L1["api-client.ts (HTTP Client)"]
+            L2["query-client.ts (TanStack Query)"]
+            L3["auth-client.ts (BetterAuth)"]
+        end
+    end
+
+    MAIN --> PAGES
+    PAGES -.-> COMP
+    PAGES --> HOOKS
+    HOOKS --> LIB
+
+    style SRC fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#f8fafc
+    style PAGES fill:#1e293b,stroke:#a855f7,stroke-width:1px,color:#f8fafc
+    style COMP fill:#1e293b,stroke:#22c55e,stroke-width:1px,color:#f8fafc
+    style HOOKS fill:#1e293b,stroke:#eab308,stroke-width:1px,color:#f8fafc
+    style LIB fill:#1e293b,stroke:#3b82f6,stroke-width:1px,color:#f8fafc
+
+
+=== 2. DIAGRAM STRUKTUR BACKEND (EXPRESS JS) ===
+Salin kode di bawah ini ke https://mermaid.live
+
+graph LR
+    REQ["HTTP Request\n(Client / Frontend)"] --> ENTRY["index.ts\n(Express Server & CORS)"]
+
+    subgraph BACKEND["apps/api/src (Backend Layered Architecture)"]
+        ENTRY --> ROUTES
+
+        subgraph ROUTES["routes/ (Rute Endpoint API)"]
+            R1["auth.routes.ts"]
+            R2["booking.routes.ts"]
+            R3["payment.routes.ts"]
+            R4["admin/*.routes.ts"]
+        end
+
+        ROUTES --> MW
+
+        subgraph MW["middleware/ (Lapisan Keamanan)"]
+            M1["auth.ts (Sesi Pengguna)"]
+            M2["admin.ts (Validasi RBAC)"]
+            M3["upload.ts (Multer 5MB)"]
+        end
+
+        MW --> SERVICES
+
+        subgraph SERVICES["services/ (Logika Bisnis)"]
+            S1["booking.service.ts"]
+            S2["payment.service.ts"]
+            S3["verification.service.ts"]
+        end
+
+        SERVICES --> DB_SCHEMA
+
+        subgraph DB_SCHEMA["db/schema/ (Drizzle ORM)"]
+            D1["user.ts & session.ts"]
+            D2["pitch.ts & time-slot.ts"]
+            D3["booking.ts & payment.ts"]
+            D4["transaction.ts"]
+        end
+    end
+
+    DB_SCHEMA --> PG[("Database\nPostgreSQL")]
+
+    style BACKEND fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#f8fafc
+    style ROUTES fill:#1e293b,stroke:#38bdf8,stroke-width:1px,color:#f8fafc
+    style MW fill:#1e293b,stroke:#ef4444,stroke-width:1px,color:#f8fafc
+    style SERVICES fill:#1e293b,stroke:#eab308,stroke-width:1px,color:#f8fafc
+    style DB_SCHEMA fill:#1e293b,stroke:#22c55e,stroke-width:1px,color:#f8fafc
+    style PG fill:#1e3a8a,stroke:#60a5fa,stroke-width:2px,color:#ffffff
+
+
+=== 3. DIAGRAM PENGORGANISASIAN DATABASE ===
+Salin kode di bawah ini ke https://mermaid.live
+
+graph TD
+    subgraph ORM["Drizzle ORM Schema Layer (TypeScript)"]
+        SCH_AUTH["auth.ts\n• user\n• session\n• account"]
+        SCH_FACILITY["facility.ts\n• pitch\n• time_slot\n• facility_settings"]
+        SCH_BOOKING["booking.ts\n• booking\n• payment"]
+        SCH_FINANCE["transaction.ts\n• transaction"]
+    end
+
+    subgraph PG[("PostgreSQL Relational Database")]
+        T_USER[("user & session\n(Autentikasi & RBAC)")]
+        T_PITCH[("pitch & time_slot\n(Katalog & Jadwal Lapangan)")]
+        T_BOOKING[("booking & payment\n(Reservasi & Bukti Transfer)")]
+        T_FINANCE[("transaction\n(Rekapitulasi Arus Kas)")]
+    end
+
+    SCH_AUTH -->|Migrate & Query| T_USER
+    SCH_FACILITY -->|Migrate & Query| T_PITCH
+    SCH_BOOKING -->|Migrate & Query| T_BOOKING
+    SCH_FINANCE -->|Migrate & Query| T_FINANCE
+
+    T_USER -.->|1 : N| T_BOOKING
+    T_PITCH -.->|1 : N| T_BOOKING
+    T_BOOKING -.->|1 : 1| T_BOOKING
+    T_BOOKING -.->|1 : N| T_FINANCE
+
+    style ORM fill:#0f172a,stroke:#eab308,stroke-width:2px,color:#f8fafc
+    style PG fill:#022c22,stroke:#10b981,stroke-width:2px,color:#f8fafc
+    style T_USER fill:#1e293b,stroke:#38bdf8,color:#f8fafc
+    style T_PITCH fill:#1e293b,stroke:#22c55e,color:#f8fafc
+    style T_BOOKING fill:#1e293b,stroke:#f59e0b,color:#f8fafc
+    style T_FINANCE fill:#1e293b,stroke:#a855f7,color:#f8fafc
