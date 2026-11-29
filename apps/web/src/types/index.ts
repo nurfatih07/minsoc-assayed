@@ -24,6 +24,7 @@ export interface Pitch {
     isActive: boolean;
     createdAt: string;
     updatedAt: string;
+    timeSlot?: TimeSlot;
 }
 
 export interface TimeSlot {
@@ -35,6 +36,7 @@ export interface TimeSlot {
     status: TimeSlotStatus;
     createdAt: string;
     updatedAt: string;
+    timeSlot?: TimeSlot;
 }
 
 export interface Booking {
@@ -55,6 +57,7 @@ export interface Booking {
     notes: string | null;
     createdAt: string;
     updatedAt: string;
+    timeSlot?: TimeSlot;
 }
 
 export interface Payment {
@@ -68,6 +71,7 @@ export interface Payment {
     verifiedAt: string | null;
     createdAt: string;
     updatedAt: string;
+    timeSlot?: TimeSlot;
 }
 
 export interface Transaction {
@@ -81,6 +85,7 @@ export interface Transaction {
     status: TransactionStatus;
     createdAt: string;
     updatedAt: string;
+    timeSlot?: TimeSlot;
 }
 
 export interface FacilitySettings {
@@ -95,6 +100,7 @@ export interface FacilitySettings {
     cancellationWindowHours: number;
     createdAt: string;
     updatedAt: string;
+    timeSlot?: TimeSlot;
 }
 
 // ─── API Response Types ────────────────────────────────────────

@@ -1,4 +1,4 @@
-import { eq, and } from "drizzle-orm";
+import { eq, and, desc } from "drizzle-orm";
 import { db, type Transaction } from "../db/index.js";
 import {
     booking,
@@ -193,7 +193,20 @@ export const bookingService = {
     },
 
     async findByUserId(userId: string) {
-        return db.select().from(booking).where(eq(booking.userId, userId));
+        const results = await db
+            .select({
+                booking: booking,
+                timeSlot: timeSlot,
+            })
+            .from(booking)
+            .leftJoin(timeSlot, eq(booking.timeSlotId, timeSlot.id))
+            .where(eq(booking.userId, userId))
+            .orderBy(desc(booking.createdAt));
+
+        return results.map((r) => ({
+            ...r.booking,
+            timeSlot: r.timeSlot,
+        }));
     },
 
     async cancelBooking(id: string) {

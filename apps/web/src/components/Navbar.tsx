@@ -30,6 +30,9 @@ const Navbar: React.FC = () => {
                 <div className="hidden md:flex items-center gap-lg">
                     <Link className={getLinkClass('/')} to="/">Beranda</Link>
                     <Link className={getLinkClass('/booking')} to="/booking">Jadwal & Booking</Link>
+                    {session?.user && (
+                        <Link className={getLinkClass('/my-bookings')} to="/my-bookings">Riwayat Booking</Link>
+                    )}
                     <Link className={getLinkClass('/about')} to="/about">Tentang Kami</Link>
                 </div>
 

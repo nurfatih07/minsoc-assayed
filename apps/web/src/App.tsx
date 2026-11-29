@@ -10,6 +10,7 @@ import Booking from './pages/Booking';
 import Checkout from './pages/Checkout';
 import Payment from './pages/Payment';
 import Success from './pages/Success';
+import MyBookings from './pages/MyBookings';
 import Dashboard from './pages/admin/Dashboard';
 import Verification from './pages/admin/Verification';
 import Schedule from './pages/admin/Schedule';
@@ -55,6 +56,11 @@ function App() {
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/payment" element={<Payment />} />
             <Route path="/success" element={<Success />} />
+            <Route path="/my-bookings" element={
+              <ProtectedRoute>
+                <MyBookings />
+              </ProtectedRoute>
+            } />
           </Route>
 
           {/* Admin Routes */}
