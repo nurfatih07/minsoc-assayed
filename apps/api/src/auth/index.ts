@@ -46,6 +46,8 @@ export const auth = betterAuth({
     trustedOrigins: [
         "http://localhost:5173",
         "http://localhost:5174",
+        "https://minsoc-web-ecru.vercel.app",
+        "https://minsoc-web.vercel.app",
         ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL] : [])
     ],
 });
