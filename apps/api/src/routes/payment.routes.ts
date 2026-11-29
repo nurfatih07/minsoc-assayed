@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { paymentService } from "../services/payment.service.js";
-import { requireAuth } from "../middleware/auth.js";
+import { optionalAuth } from "../middleware/auth.js";
 import { uploadProof } from "../middleware/upload.js";
 
 const router = Router();
@@ -8,7 +8,7 @@ const router = Router();
 // Upload payment proof
 router.post(
     "/:bookingId/upload-proof",
-    requireAuth,
+    optionalAuth,
     uploadProof.single("proof"),
     async (req, res) => {
         try {
@@ -36,7 +36,7 @@ router.post(
 );
 
 // Get payment status
-router.get("/:bookingId", requireAuth, async (req, res) => {
+router.get("/:bookingId", optionalAuth, async (req, res) => {
     try {
         const payment = await paymentService.findByBookingId(
             req.params.bookingId as string

@@ -27,7 +27,7 @@ export const bookingService = {
      * Create a new online booking with race-condition-safe slot locking
      */
     async createOnlineBooking(data: {
-        userId: string;
+        userId?: string;
         timeSlotId: string;
         customerName: string;
         customerPhone: string;
@@ -70,7 +70,7 @@ export const bookingService = {
                 .insert(booking)
                 .values({
                     bookingCode: generateBookingCode(),
-                    userId: data.userId,
+                    userId: data.userId || null,
                     timeSlotId: data.timeSlotId,
                     customerName: data.customerName,
                     customerPhone: data.customerPhone,

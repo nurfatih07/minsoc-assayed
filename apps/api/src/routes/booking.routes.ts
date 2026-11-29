@@ -2,6 +2,7 @@ import { Router } from "express";
 import { bookingService } from "../services/booking.service.js";
 import {
     requireAuth,
+    optionalAuth,
     type AuthenticatedRequest,
 } from "../middleware/auth.js";
 
@@ -25,8 +26,8 @@ router.get("/slots", async (req, res) => {
     }
 });
 
-// Authenticated: Create online booking
-router.post("/", requireAuth, async (req: AuthenticatedRequest, res) => {
+// Create online booking (supports both logged-in users and guests)
+router.post("/", optionalAuth, async (req: AuthenticatedRequest, res) => {
     try {
         const {
             timeSlotId,
@@ -38,7 +39,7 @@ router.post("/", requireAuth, async (req: AuthenticatedRequest, res) => {
         } = req.body;
 
         const booking = await bookingService.createOnlineBooking({
-            userId: req.user!.id,
+            userId: req.user?.id,
             timeSlotId,
             customerName,
             customerPhone,
@@ -72,8 +73,8 @@ router.get(
     }
 );
 
-// Authenticated: Get booking by ID
-router.get("/:id", requireAuth, async (req, res) => {
+// Public/Optional: Get booking by ID
+router.get("/:id", optionalAuth, async (req, res) => {
     try {
         const booking = await bookingService.findById(req.params.id as string);
         if (!booking) {
