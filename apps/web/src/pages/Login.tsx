@@ -10,6 +10,21 @@ const Login: React.FC = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
     const [isLogin, setIsLogin] = useState(true);
+    const [showPassword, setShowPassword] = useState(false);
+
+    const handleGoogleLogin = async () => {
+        setIsLoading(true);
+        setError('');
+        try {
+            await signIn.social({
+                provider: 'google',
+                callbackURL: window.location.origin,
+            });
+        } catch (e: any) {
+            setError(e.message || 'Google authentication failed.');
+            setIsLoading(false);
+        }
+    };
 
     const handleSubmit = async () => {
         setIsLoading(true);
@@ -137,17 +152,24 @@ const Login: React.FC = () => {
                             <div className="relative flex items-center">
                                 <span className="material-symbols-outlined absolute left-0 text-on-surface-variant text-[20px] pointer-events-none">lock</span>
                                 <input
-                                    className="w-full bg-transparent border-0 border-b border-outline-variant text-on-surface font-body-md py-sm pl-lg transition-all focus:outline-none focus:border-primary-fixed focus:shadow-[0_2px_8px_-2px_rgba(195,244,0,0.5)] placeholder:text-surface-variant"
+                                    className="w-full bg-transparent border-0 border-b border-outline-variant text-on-surface font-body-md py-sm pl-lg pr-lg transition-all focus:outline-none focus:border-primary-fixed focus:shadow-[0_2px_8px_-2px_rgba(195,244,0,0.5)] placeholder:text-surface-variant"
                                     id="password"
                                     placeholder="••••••••"
-                                    type="password"
+                                    type={showPassword ? "text" : "password"}
                                     required
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     disabled={isLoading}
                                 />
-                                <button className="absolute right-0 text-on-surface-variant hover:text-on-surface transition-colors" type="button">
-                                    <span className="material-symbols-outlined text-[20px]">visibility</span>
+                                <button
+                                    className="absolute right-0 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer"
+                                    type="button"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    title={showPassword ? "Hide password" : "Show password"}
+                                >
+                                    <span className="material-symbols-outlined text-[20px]">
+                                        {showPassword ? "visibility_off" : "visibility"}
+                                    </span>
                                 </button>
                             </div>
                         </div>
@@ -171,7 +193,12 @@ const Login: React.FC = () => {
                     </div>
 
                     {/* Social Login */}
-                    <button className="w-full bg-transparent border border-outline-variant hover:border-outline text-on-surface font-label-bold text-label-bold uppercase py-sm px-md transition-colors flex justify-center items-center gap-sm" type="button">
+                    <button
+                        onClick={handleGoogleLogin}
+                        disabled={isLoading}
+                        className="w-full bg-transparent border border-outline-variant hover:border-outline text-on-surface font-label-bold text-label-bold uppercase py-sm px-md transition-colors flex justify-center items-center gap-sm cursor-pointer disabled:opacity-50"
+                        type="button"
+                    >
                         <span className="material-symbols-outlined text-[20px]">account_circle</span>
                         Continue with Google
                     </button>
